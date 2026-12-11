@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miško žemė — miško savininkų kooperatyvas, Anykščiai (koncepcija)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1611; --pine:#16251c; --moss:#3d5a40; --fern:#5f7f55;
+  --fog:#eceee8; --mist:#f6f7f3; --gold:#d6b46f; --gold2:#b8924b;
+  --ink:#18211b; --muted:#5b665d; --line:#d9ddd3; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--mist);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:16px}
+.lead{font-size:19px;color:var(--muted);max-width:58ch}
+section{padding:110px 0}
+
+.concept{position:relative;z-index:60;background:var(--gold);color:#21180a;font-size:13.5px;padding:7px 20px;text-align:center;font-weight:600}
+.concept a{font-weight:700}
+
+/* header */
+header{position:absolute;left:0;right:0;z-index:40;color:#fff}
+header.fixed{position:fixed;top:0;background:rgba(13,22,17,.92);backdrop-filter:blur(10px);animation:drop .3s ease}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.hbar{display:flex;align-items:center;gap:28px;height:78px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo span{font-family:"Fraunces";font-size:24px;font-weight:600;letter-spacing:-.01em}
+nav.main{display:flex;gap:26px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:15px;font-weight:500;opacity:.88}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.langs{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px}
+.langs button{background:none;border:0;color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;opacity:.75}
+.langs button[aria-pressed=true]{background:#fff;color:var(--night);opacity:1}
+.burger{display:none;background:none;border:0;color:#fff;margin-left:auto;padding:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1f1608}
+.btn-gold:hover{background:#e3c483}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-dark{background:var(--pine);color:#fff}
+.btn-dark:hover{background:var(--moss)}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,980px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--night)}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:breathe 22s ease-out forwards}
+@keyframes breathe{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,17,.55) 0%,rgba(13,22,17,.1) 32%,rgba(13,22,17,.35) 62%,rgba(13,22,17,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:170px;padding-bottom:56px}
+.since{display:inline-block;font-family:"Fraunces";font-style:italic;font-size:20px;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(48px,7.8vw,110px);font-weight:300;max-width:12ch;line-height:.98}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:52ch;margin:26px 0 34px;color:#e4e9e1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.18)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:24px;padding-bottom:28px;gap:24px}
+.facts b{display:block;font-family:"Fraunces";font-size:32px;font-weight:500;color:#fff;line-height:1.1}
+.facts span{font-size:14.5px;color:#c4cec2}
+
+/* router */
+.router{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:46px;align-items:start}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;color:var(--ink);transition:border-color .2s,background .2s}
+.task svg{width:30px;height:30px;color:var(--moss)}
+.task b{font-size:16.5px;font-weight:700;line-height:1.3}
+.task:hover{border-color:var(--fern)}
+.task[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.task[aria-pressed=true] svg{color:var(--gold)}
+.answer{position:sticky;top:100px;background:var(--pine);color:#fff;border-radius:24px;overflow:hidden}
+.answer .img{height:210px;position:relative}
+.answer .img img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.answer .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--pine))}
+.answer .body{padding:6px 30px 30px}
+.answer h3{font-size:30px;margin-bottom:14px}
+.answer ol{list-style:none;counter-reset:s;display:grid;gap:10px;margin-bottom:24px}
+.answer li{counter-increment:s;display:flex;gap:12px;color:#d6dfd3}
+.answer li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.who{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.who .av{flex:0 0 50px;height:50px;border-radius:50%;background:var(--gold);color:#1f1608;font-family:"Fraunces";font-weight:600;font-size:19px;display:grid;place-items:center}
+.who small{display:block;color:#aebcac;font-size:13.5px}
+.who b{font-size:17px}
+.answer .acts{display:flex;flex-wrap:wrap;gap:10px}
+.answer .acts .btn{padding:13px 20px;font-size:15px}
+
+/* services with photos */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .txt{padding:22px 24px 26px}
+.card h3{font-size:25px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+
+/* rings band */
+.band{position:relative;color:#fff;overflow:hidden;background:var(--night)}
+.band .bg{position:absolute;inset:0}
+.band .bg img{width:100%;height:100%;object-fit:cover;opacity:.38}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,22,17,.96) 30%,rgba(13,22,17,.55));z-index:1}
+.band .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.band .lead{color:#cfd8cd}
+.big{font-family:"Fraunces";font-weight:300;font-size:clamp(90px,14vw,190px);line-height:.9;color:var(--gold)}
+.eu{display:grid;gap:14px;margin-top:30px}
+.eu div{display:flex;gap:14px;align-items:flex-start;color:#d6dfd3}
+.eu svg{flex:0 0 22px;margin-top:3px;color:var(--gold)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;border-top:1px solid var(--line)}
+.person{padding:28px 26px 28px 0;border-bottom:1px solid var(--line)}
+.person h3{font-size:24px;margin-bottom:4px}
+.person .role{color:var(--moss);font-weight:700;font-size:14.5px;margin-bottom:8px}
+.person p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.person a{display:block;text-decoration:none;font-weight:600;font-size:15.5px}
+.person a:hover{color:var(--moss);text-decoration:underline}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cbig{display:block;font-family:"Fraunces";font-size:clamp(36px,4.4vw,54px);font-weight:500;text-decoration:none;margin:16px 0 4px}
+.clist{display:grid;gap:8px;color:var(--muted);margin-top:18px}
+.clist b{color:var(--ink)}
+.req{margin-top:28px;background:var(--fog);border-radius:18px;padding:22px 24px;font-size:14.5px;color:var(--muted);display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.req dt{font-weight:700;color:var(--ink)}
+.form{background:#fff;border-radius:24px;padding:32px;display:grid;gap:12px;align-content:start}
+.form h3{font-size:30px}
+.form p{color:var(--muted);font-size:15px;margin-bottom:6px}
+.form input,.form textarea,.form select{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;background:var(--mist)}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--fern);border-color:var(--fern)}
+.err{color:#b23a1f;font-size:14px;min-height:18px}
+.ok{display:none;background:#eef3ea;border-radius:16px;padding:22px}
+.ok h3{font-size:26px;margin-bottom:6px}
+iframe.map{width:100%;height:360px;border:0;border-radius:22px;margin-top:56px;background:var(--fog)}
+
+/* final */
+.final{position:relative;color:#fff;text-align:center;padding:150px 0;overflow:hidden;background:var(--night)}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,22,17,.35),rgba(13,22,17,.85))}
+.final .wrap{position:relative;z-index:2}
+.final h2{font-weight:300;font-size:clamp(40px,6vw,76px);max-width:16ch;margin:0 auto 20px}
+.final p{color:#d6dfd3;font-size:19px;margin-bottom:32px}
+footer{background:var(--night);color:#93a191;padding:36px 0 96px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between}
+footer a{color:#fff}
+.mbar{display:none}
+
+@media (prefers-reduced-motion:reduce){.hero .ph img{animation:none;transform:none}.card img{transition:none}html{scroll-behavior:auto}}
+@media (max-width:1000px){
+  nav.main{display:none}.burger{display:block}
+  header.open{background:var(--night)}
+  header.open nav.main{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--night);padding:16px 28px 26px;gap:16px}
+  .router,.band .wrap,.contact{grid-template-columns:1fr}
+  .answer{position:static}
+  .svc,.team{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  section{padding:76px 0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,22,17,.96)}
+  .mbar .btn{justify-content:center;padding:13px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .svc,.team,.tasks{grid-template-columns:1fr}
+  .tasks{grid-template-columns:1fr 1fr}
+  .task{padding:16px 14px}.task b{font-size:15px}
+  .answer .body{padding:4px 20px 22px}
+  .form{padding:22px}
+  .req{grid-template-columns:1fr}
+  .person{padding-right:0}
+}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">Koncepcija — tai ne oficiali „Miško žemės“ svetainė. Paruošė Procesaa · <a href="tel:+37061676205">+370 616 76 205</a></div>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="Miško žemė">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#d6b46f" stroke-width="1.6" stroke-linecap="round"><path d="M18 4 L27 19 H22 L29 30 H7 L14 19 H9 Z"/><path d="M18 30 V34"/><path d="M3 34 C10 31 26 31 33 34" opacity=".6"/></svg>
+      <span>Miško žemė</span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#ka" data-i="n1">Paslaugos</a>
+      <a href="#router" data-i="n2">Ko jums reikia?</a>
+      <a href="#eforest">eforest.lt</a>
+      <a href="#team" data-i="n3">Komanda</a>
+      <a href="#contact" data-i="n4">Kontaktai</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Kalba"><button data-l="lt" aria-pressed="true">LT</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="burger" id="burger" aria-label="Meniu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1732130318657-c8740c0f5215?w=2400&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1732130318657-c8740c0f5215?w=1200&q=80&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1732130318657-c8740c0f5215?w=2400&q=80&auto=format&fit=crop 2400w, https://images.unsplash.com/photo-1732130318657-c8740c0f5215?w=3600&q=80&auto=format&fit=crop 3600w" sizes="100vw" alt="Rūke paskendęs miškas" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="since" data-i="since">nuo 1999 metų</span>
+    <h1 data-i="h1">Viskas, ko reikia miško savininkui</h1>
+    <p data-i="hp">Miško savininkų kooperatyvas Anykščiuose. Perkame mišką ir medieną, kertame, matuojame, rengiame miškotvarkos projektus ir atsodiname — vienoje vietoje.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#router" data-i="hc1">Ko jums reikia?</a>
+      <a class="btn btn-ghost" href="tel:+37038159393" data-i="hc2">Skambinti (8 381) 59393</a>
+    </div>
+  </div>
+  <div class="facts"><div class="wrap">
+    <div><b>27</b><span data-i="f1">metai miškuose — nuo 1999 m.</span></div>
+    <div><b>6</b><span data-i="f2">specialistai, kiekvienas savo srityje</span></div>
+    <div><b data-i="f3b">Visas ciklas</b><span data-i="f3">nuo matavimų iki atsodinimo</span></div>
+    <div><b>eforest.lt</b><span data-i="f4">mūsų miškų informacinė sistema</span></div>
+  </div></div>
+</section>
+
+<section id="router">
+  <div class="wrap">
+    <h2 data-i="r_h">Ką norite daryti su savo mišku?</h2>
+    <p class="lead" data-i="r_p">Pasirinkite — iškart pamatysite, kaip tai vyksta ir kam skambinti tiesiogiai, be peradresavimų.</p>
+    <div class="router">
+      <div class="tasks" id="tasks"></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ka" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i="s_h">Paslaugos</h2>
+    <p class="lead" data-i="s_p">Dirbame visoje Lietuvoje, daugiausia Aukštaitijoje. Vienas kontaktas — o darbus atlieka tos srities žmogus.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="eforest">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1425153183311-601003867b82?w=2000&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div>
+      <h2 data-i="e_h">Kokybė kalba už mus</h2>
+      <p class="lead" data-i="e_p">Nuo 1999 m. teikiame miškų ūkio paslaugas, o 2014 m. su ES regioninės plėtros fondo parama pradėjome kurti privačių miškų informacinę sistemą eforest.lt.</p>
+      <div class="eu">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4L19 6"/></svg><span data-i="e1">Privačių miškų valdymo modelis savininkams ir paslaugų įmonėms</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4L19 6"/></svg><span data-i="e2">~108 000 € investicija į tyrimus ir programinę įrangą</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4L19 6"/></svg><span data-i="e3">Sukaupta žinių bazė — jūsų miško duomenys vienoje vietoje</span></div>
+      </div>
+      <p style="margin-top:30px"><a class="btn btn-ghost" href="http://www.eforest.lt" target="_blank" rel="noopener" data-i="e_b">Atidaryti eforest.lt</a></p>
+    </div>
+    <div class="big">1999</div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2 data-i="t_h">Komanda</h2>
+    <p class="lead" data-i="t_p">Skambinkite tiesiai žmogui, kuris dirbs su jūsų mišku.</p>
+    <div class="team" id="teamGrid"></div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2 data-i="k_h">Klauskite</h2>
+        <p class="lead" data-i="k_p">Biuras Anykščiuose. Paskambinkite arba parašykite — atsakysime tą pačią darbo dieną.</p>
+        <a class="cbig" href="tel:+37038159393">(8 381) 59393</a>
+        <div class="clist">
+          <div><b data-i="k_addr_l">Adresas:</b> J. Biliūno g. 22-3, Anykščiai</div>
+          <div><b>El. paštas:</b> <a href="mailto:gediminas@miskozeme.lt">gediminas@miskozeme.lt</a></div>
+        </div>
+        <dl class="req">
+          <dt data-i="rq1">Pavadinimas</dt><dd>Miško savininkų kooperatyvas „Miško žemė“</dd>
+          <dt data-i="rq2">Įmonės kodas</dt><dd>154294930</dd>
+          <dt data-i="rq3">PVM kodas</dt><dd>LT542949314</dd>
+          <dt data-i="rq4">Įregistruota</dt><dd>1999-02-05</dd>
+        </dl>
+      </div>
+      <div class="form" id="formBox">
+        <div id="formIn" style="display:grid;gap:12px">
+          <h3 data-i="fq_h">Užduokite klausimą</h3>
+          <p data-i="fq_p">Užklausa iškart nukeliaus atsakingam specialistui.</p>
+          <select id="fTopic" aria-label="Tema"></select>
+          <input id="fName" type="text" autocomplete="name" data-ph="ph_n" placeholder="Vardas">
+          <input id="fPhone" type="tel" autocomplete="tel" placeholder="+370">
+          <textarea id="fMsg" data-ph="ph_m" placeholder="Jūsų klausimas, sklypo vieta ar kadastro Nr."></textarea>
+          <div class="err" id="fErr"></div>
+          <button class="btn btn-dark" id="fSend" style="justify-content:center" data-i="fq_b">Siųsti klausimą</button>
+        </div>
+        <div class="ok" id="fOk"><h3 data-i="ok_h">Ačiū! Susisieksime šiandien.</h3><p data-i="ok_p">Tai koncepcija — tikroje svetainėje klausimas iškart ateitų atsakingam specialistui el. paštu.</p></div>
+      </div>
+    </div>
+    <iframe class="map" loading="lazy" title="Anykščiai" src="https://maps.google.com/maps?q=J.%20Bili%C5%ABno%20g.%2022,%20Anyk%C5%A1%C4%8Diai&z=15&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="final">
+  <img src="https://images.unsplash.com/photo-1632307941173-5d541ea1d940?w=2000&q=75&auto=format&fit=crop" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 data-i="z_h">Jūsų miškas — mūsų rūpestis jau 27 metus</h2>
+    <p data-i="z_p">Vienas skambutis — ir žinosite, ką daryti toliau.</p>
+    <a class="btn btn-gold" href="tel:+37038159393" data-i="hc2">Skambinti (8 381) 59393</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 1999–2026 Miško savininkų kooperatyvas „Miško žemė“ · J. Biliūno g. 22-3, Anykščiai</div>
+    <div data-i="foot">Koncepcija: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Nuotraukos: Unsplash</div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn btn-ghost" href="tel:+37038159393" data-i="m1">Skambinti</a><a class="btn btn-gold" href="#router" data-i="m2">Ko reikia?</a></div>
+
+<script>
+const U=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=78&auto=format&fit=crop`;
+const P={
+ g:{n:'Gediminas Kviklys',tel:'+37069803584',show:'+370 698 03584',mail:'gediminas@miskozeme.lt',ini:'GK'},
+ t:{n:'Tadas Taurelė',tel:'+37068218646',show:'+370 682 18646',mail:'tadas@miskozeme.lt',ini:'TT'},
+ v:{n:'Vaidas Žukauskas',tel:'+37068641627',show:'+370 686 41627',mail:'vaidas@miskozeme.lt',ini:'VŽ'},
+ b:{n:'Vytautas Bardauskas',tel:'+37061439802',show:'+370 614 39802',mail:'vybard@gmail.com',ini:'VB'},
+ z:{n:'Vita Žukauskienė',tel:'+37061552928',show:'+370 615 52928',mail:'vita@miskozeme.lt',ini:'VŽ'},
+ s:{n:'Skirmuntas Sirvydis',tel:'+37062390825',show:'+370 623 90825',mail:'skirmuntas@gmail.com',ini:'SS'}
+};
+const ICO={
+ sell:'<path d="M4 20h16M7 20V10l5-6 5 6v10"/><path d="M10 14h4"/>',
+ cut:'<path d="M6 20V8M6 8l-3 5M6 8l3 5"/><path d="M13 14l8-5M17 20h-6"/><circle cx="20" cy="8" r="1.6"/>',
+ young:'<path d="M12 21v-7M12 14c-4 0-5-5-5-5s5 0 5 5zM12 12c3.5 0 4.5-4.5 4.5-4.5S12 7.5 12 12z"/>',
+ plan:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ plant:'<path d="M12 3l4 7h-2.5l3.5 6H7l3.5-6H8z"/><path d="M12 16v5M5 21h14"/>',
+ measure:'<path d="M4 20L20 4"/><path d="M7 17l2 2M10 14l2 2M13 11l2 2M16 8l2 2"/>',
+ truck:'<path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ fence:'<path d="M5 21V7l2-3 2 3v14M15 21V7l2-3 2 3v14M3 11h18M3 17h18"/>'
+};
+const T={
+lt:{concept:'Koncepcija — tai ne oficiali „Miško žemės“ svetainė. Paruošė Procesaa · <a href="tel:+37061676205">+370 616 76 205</a>',
+n1:'Paslaugos',n2:'Ko jums reikia?',n3:'Komanda',n4:'Kontaktai',since:'nuo 1999 metų',h1:'Viskas, ko reikia miško savininkui',
+hp:'Miško savininkų kooperatyvas Anykščiuose. Perkame mišką ir medieną, kertame, matuojame, rengiame miškotvarkos projektus ir atsodiname — vienoje vietoje.',
+hc1:'Ko jums reikia?',hc2:'Skambinti (8 381) 59393',f1:'metai miškuose — nuo 1999 m.',f2:'specialistai, kiekvienas savo srityje',f3b:'Visas ciklas',f3:'nuo matavimų iki atsodinimo',f4:'mūsų miškų informacinė sistema',
+r_h:'Ką norite daryti su savo mišku?',r_p:'Pasirinkite — iškart pamatysite, kaip tai vyksta ir kam skambinti tiesiogiai, be peradresavimų.',
+call:'Skambinti',write:'Rašyti',resp:'Atsakingas',
+tasks:[
+ {k:'sell',p:'g',img:'1602331668481-af5996f1e2d1',t:'Parduoti mišką ar medieną',s:['Paskambinate ir nurodote sklypą (užtenka kadastro Nr.)','Apžiūrime mišką vietoje ir pateikiame kainą','Sutvarkome dokumentus, atsiskaitome ir išvežame medieną'],r:'Miško pirkimas, prekyba mediena'},
+ {k:'cut',p:'t',img:'1778436010586-60eeb96a3ac5',t:'Iškirsti mišką',s:['Įvertiname plotą ir kirtimo leidimo galimybes','Atliekame kirtimą ir medienos ištraukimą savo technika','Sutvarkome biržę po kirtimo'],r:'Kirtimas, medienos traukimas'},
+ {k:'young',p:'t',img:'1772908587379-82419c6b83a6',t:'Prižiūrėti jaunuolyną',s:['Apžiūrime jaunuolyną ir pasiūlome ugdymo planą','Atliekame ugdomuosius kirtimus','Jei reikia — aptveriame nuo žvėrių'],r:'Jaunuolynų ugdymas, tvorų tvėrimas'},
+ {k:'plan',p:'v',img:'1446034295857-c39f8844fad4',t:'Miškotvarkos projektas',s:['Surenkame sklypo duomenis','Parengiame miškotvarkos ar želdymo projektą','Suderiname su institucijomis'],r:'Miškotvarkos ir želdymo projektai'},
+ {k:'plant',p:'v',img:'1761672171529-9cbaea820024',t:'Atsodinti mišką',s:['Atrėžiame biržę ir parenkame rūšis','Pasodiname mišką','Prižiūrime, kol želdiniai prigis'],r:'Biržių atrėžimas, miško sodinimas'},
+ {k:'measure',p:'z',img:'1490100667990-4fced8021649',t:'Išmatuoti sklypą',s:['Užsakote matavimus telefonu','Atliekame geodezinius miško ar žemės matavimus','Parengiame kadastrinių matavimų bylą'],r:'Geodeziniai ir kadastriniai matavimai'}
+],
+s_h:'Paslaugos',s_p:'Dirbame visoje Lietuvoje, daugiausia Aukštaitijoje. Vienas kontaktas — o darbus atlieka tos srities žmogus.',
+svc:[
+ ['1602331668481-af5996f1e2d1','Miško pirkimas ir prekyba mediena','Perkame mišką su žeme ir iškirtimui, prekiaujame apvaliąja mediena.'],
+ ['1757425053268-1b65d33bd956','Kirtimas ir medienos traukimas','Kertame ir ištraukiame medieną savo technika, tvarkome biržes.'],
+ ['1757425053227-fbb3f6bd53a6','Medienos transportavimas','Išvežame medieną iš biržės pirkėjui ar į sandėlį.'],
+ ['1772908587379-82419c6b83a6','Jaunuolynų ugdymas ir tvoros','Ugdome jaunuolynus ir aptveriame želdinius nuo žvėrių.'],
+ ['1761672171529-9cbaea820024','Miškotvarka ir sodinimas','Rengiame miškotvarkos ir želdymo projektus, atrėžiame biržes, sodiname mišką.'],
+ ['1490100667990-4fced8021649','Geodeziniai matavimai','Atliekame miško ir žemės kadastrinius matavimus.']
+],
+e_h:'Kokybė kalba už mus',e_p:'Nuo 1999 m. teikiame miškų ūkio paslaugas, o 2014 m. su ES regioninės plėtros fondo parama pradėjome kurti privačių miškų informacinę sistemą eforest.lt.',
+e1:'Privačių miškų valdymo modelis savininkams ir paslaugų įmonėms',e2:'~108 000 € investicija į tyrimus ir programinę įrangą',e3:'Sukaupta žinių bazė — jūsų miško duomenys vienoje vietoje',e_b:'Atidaryti eforest.lt',
+t_h:'Komanda',t_p:'Skambinkite tiesiai žmogui, kuris dirbs su jūsų mišku.',
+team:[['g','Vadovas','Miško pirkimas, prekyba mediena, medienos transportavimas'],['t','Miško darbai','Miško kirtimas, jaunuolynų ugdymas, medienos traukimas, tvorų tvėrimas'],['v','Miškotvarka','Miškotvarkos ir želdymo projektai, biržių atrėžimas, miško sodinimas'],['b','Miškotvarka ir eforest.lt','Miškotvarkos ir želdymo projektai, eforest.lt koordinavimas'],['z','Matavimai','Geodeziniai miško, žemės kadastriniai matavimai'],['s','Finansai','Vyriausiasis finansininkas']],
+k_h:'Klauskite',k_p:'Biuras Anykščiuose. Paskambinkite arba parašykite — atsakysime tą pačią darbo dieną.',k_addr_l:'Adresas:',rq1:'Pavadinimas',rq2:'Įmonės kodas',rq3:'PVM kodas',rq4:'Įregistruota',
+fq_h:'Užduokite klausimą',fq_p:'Užklausa iškart nukeliaus atsakingam specialistui.',ph_n:'Vardas',ph_m:'Jūsų klausimas, sklypo vieta ar kadastro Nr.',fq_b:'Siųsti klausimą',err:'Įveskite vardą ir telefono numerį',
+ok_h:'Ačiū! Susisieksime šiandien.',ok_p:'Tai koncepcija — tikroje svetainėje klausimas iškart ateitų atsakingam specialistui el. paštu.',
+z_h:'Jūsų miškas — mūsų rūpestis jau 27 metus',z_p:'Vienas skambutis — ir žinosite, ką daryti toliau.',
+foot:'Koncepcija: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Nuotraukos: Unsplash',m1:'Skambinti',m2:'Ko reikia?'},
+en:{concept:'Concept — not the official Miško žemė website. Prepared by Procesaa · <a href="tel:+37061676205">+370 616 76 205</a>',
+n1:'Services',n2:'What do you need?',n3:'Team',n4:'Contact',since:'since 1999',h1:'Everything a forest owner needs',
+hp:'A forest owners’ cooperative in Anykščiai. We buy forest and timber, fell, survey, prepare forest management plans and replant — all in one place.',
+hc1:'What do you need?',hc2:'Call +370 381 59393',f1:'years in forestry — since 1999',f2:'specialists, each in their own field',f3b:'Full cycle',f3:'from surveying to replanting',f4:'our forest information system',
+r_h:'What do you want to do with your forest?',r_p:'Pick one — you’ll see how it works and whom to call directly, no transfers.',
+call:'Call',write:'Email',resp:'Responsible',
+tasks:[
+ {k:'sell',p:'g',img:'1602331668481-af5996f1e2d1',t:'Sell forest or timber',s:['Call us and name the plot (a cadastral number is enough)','We inspect the forest on site and give you a price','We handle the paperwork, pay and haul the timber'],r:'Forest purchase, timber trade'},
+ {k:'cut',p:'t',img:'1778436010586-60eeb96a3ac5',t:'Fell a forest',s:['We assess the area and the felling permit options','We fell and skid the timber with our own machinery','We clean up the site after felling'],r:'Felling, timber skidding'},
+ {k:'young',p:'t',img:'1772908587379-82419c6b83a6',t:'Tend a young stand',s:['We inspect the stand and propose a tending plan','We carry out pre-commercial thinning','If needed, we fence it against game'],r:'Young-stand tending, fencing'},
+ {k:'plan',p:'v',img:'1446034295857-c39f8844fad4',t:'Forest management plan',s:['We collect the plot data','We prepare the management or afforestation plan','We get it approved by the authorities'],r:'Management and afforestation plans'},
+ {k:'plant',p:'v',img:'1761672171529-9cbaea820024',t:'Replant a forest',s:['We mark out the site and choose species','We plant the forest','We look after it until the saplings take root'],r:'Site marking, forest planting'},
+ {k:'measure',p:'z',img:'1490100667990-4fced8021649',t:'Survey a plot',s:['Order the survey by phone','We carry out geodetic forest or land surveys','We prepare the cadastral survey file'],r:'Geodetic and cadastral surveys'}
+],
+s_h:'Services',s_p:'We work across Lithuania, mostly in Aukštaitija. One contact — and the work is done by a specialist in that field.',
+svc:[
+ ['1602331668481-af5996f1e2d1','Forest purchase and timber trade','We buy forest with land or for felling and trade roundwood.'],
+ ['1757425053268-1b65d33bd956','Felling and skidding','We fell and skid timber with our own machinery and tidy the site.'],
+ ['1757425053227-fbb3f6bd53a6','Timber transport','We haul timber from the site to the buyer or the yard.'],
+ ['1772908587379-82419c6b83a6','Young-stand tending and fencing','We tend young stands and fence plantings against game.'],
+ ['1761672171529-9cbaea820024','Forest management and planting','Management and afforestation plans, site marking, planting.'],
+ ['1490100667990-4fced8021649','Geodetic surveys','Cadastral surveys of forest and land.']
+],
+e_h:'Quality speaks for us',e_p:'We have provided forestry services since 1999, and in 2014, with EU Regional Development Fund support, we began building eforest.lt, a private forest information system.',
+e1:'A private forest management model for owners and service companies',e2:'~€108,000 invested in research and software',e3:'A knowledge base — your forest data in one place',e_b:'Open eforest.lt',
+t_h:'Team',t_p:'Call the person who will actually work on your forest.',
+team:[['g','Manager','Forest purchase, timber trade, timber transport'],['t','Forest works','Felling, young-stand tending, skidding, fencing'],['v','Forest management','Management and afforestation plans, site marking, planting'],['b','Management & eforest.lt','Management and afforestation plans, eforest.lt coordination'],['z','Surveying','Geodetic forest and cadastral land surveys'],['s','Finance','Chief financial officer']],
+k_h:'Ask us',k_p:'Office in Anykščiai. Call or write — we answer the same working day.',k_addr_l:'Address:',rq1:'Name',rq2:'Company code',rq3:'VAT code',rq4:'Registered',
+fq_h:'Ask a question',fq_p:'Your request goes straight to the responsible specialist.',ph_n:'Name',ph_m:'Your question, plot location or cadastral no.',fq_b:'Send question',err:'Enter your name and phone number',
+ok_h:'Thank you! We’ll get back to you today.',ok_p:'This is a concept — on the real site the question would go straight to the responsible specialist by email.',
+z_h:'Your forest, our care for 27 years',z_p:'One call — and you’ll know what to do next.',
+foot:'Concept: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Photos: Unsplash',m1:'Call',m2:'What you need'}
+};
+let L='lt',cur=0;const $=id=>document.getElementById(id);
+function answer(){
+  const t=T[L],a=t.tasks[cur],p=P[a.p];
+  $('answer').innerHTML=`<div class="img"><img src="${U(a.img,900)}" alt=""></div><div class="body"><h3>${a.t}</h3><ol>${a.s.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="who"><div class="av">${p.ini}</div><div><small>${t.resp}: ${a.r}</small><b>${p.n}</b></div></div>
+  <div class="acts"><a class="btn btn-gold" href="tel:${p.tel}">${t.call} ${p.show}</a><a class="btn btn-ghost" href="mailto:${p.mail}">${t.write}</a></div></div>`;
+}
+function tasks(){
+  const t=T[L];$('tasks').innerHTML='';
+  t.tasks.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='task';b.setAttribute('aria-pressed',i===cur);
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[a.k]}</svg><b>${a.t}</b>`;
+    b.onclick=()=>{cur=i;tasks();answer();if(innerWidth<1000)$('answer').scrollIntoView({behavior:'smooth',block:'nearest'})};$('tasks').appendChild(b)});
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.innerHTML=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  tasks();answer();
+  $('svc').innerHTML=t.svc.map(s=>`<article class="card"><div class="img"><img src="${U(s[0],800)}" alt="${s[1]}" loading="lazy"></div><div class="txt"><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
+  $('teamGrid').innerHTML=t.team.map(m=>{const p=P[m[0]];return `<div class="person"><div class="role">${m[1]}</div><h3>${p.n}</h3><p>${m[2]}</p><a href="tel:${p.tel}">${p.show}</a><a href="mailto:${p.mail}">${p.mail}</a></div>`}).join('');
+  $('fTopic').innerHTML=t.tasks.map(a=>`<option>${a.t}</option>`).join('');
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('mz_l',L)}catch(e){}render()});
+try{const v=localStorage.getItem('mz_l');if(v&&T[v])L=v}catch(e){}
+$('fSend').onclick=()=>{const n=$('fName').value.trim(),p=$('fPhone').value.replace(/\D/g,'');if(!n||p.length<6){$('fErr').textContent=T[L].err;return}$('fErr').textContent='';$('formIn').style.display='none';$('fOk').style.display='block'};
+const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('fixed',scrollY>innerHeight*.7),{passive:true});
+$('burger').onclick=()=>{const o=hdr.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>hdr.classList.remove('open'));
+render();
+</script>
+</body>
+</html>
