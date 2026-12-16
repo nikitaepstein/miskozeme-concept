@@ -94,6 +94,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 iframe{width:100%;height:380px;border:0;border-radius:24px;background:var(--cream)}
 
 footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:14.5px;color:var(--muted)}
+.req{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin-top:28px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:18px;font-size:15.5px}
+.req dt{color:var(--muted)}
+.req dd{font-weight:600}
+@media (max-width:560px){.req{grid-template-columns:1fr;gap:2px}.req dd{margin-bottom:8px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-between}
 .mbar{display:none}
 
@@ -151,6 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-bet
       <h2>Apie mus</h2>
       <p>„Miško žemė“ — tai miško savininkų kooperatyvas, Anykščiuose veikiantis nuo 1999 metų. Esame nedidelė komanda, ir kiekvienas iš mūsų atsakingas už savo sritį.</p>
       <p>Todėl paskambinę kalbate ne su skambučių centru, o su žmogumi, kuris jūsų klausimą išmano.</p>
+      <p>2014 m. su ES regioninės plėtros fondo parama sukūrėme privačių miškų informacinę sistemą <a href="http://www.eforest.lt" target="_blank" rel="noopener">eforest.lt</a> — kad miško savininkai savo duomenis turėtų vienoje vietoje.</p>
       <p class="sign">Kokybė kalba už mus.</p>
       <div class="facts">
         <div><b>1999</b><span>įkurtas kooperatyvas</span></div>
@@ -188,7 +193,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-bet
       <div class="person"><div class="av">V</div><h3>Vita Žukauskienė</h3><p class="what">Geodeziniai miško ir žemės kadastriniai matavimai</p><a href="tel:+37061552928">+370 615 52928</a><a class="m" href="mailto:vita@miskozeme.lt">vita@miskozeme.lt</a></div>
       <div class="person"><div class="av">S</div><h3>Skirmuntas Sirvydis</h3><p class="what">Vyriausiasis finansininkas</p><a href="tel:+37062390825">+370 623 90825</a><a class="m" href="mailto:skirmuntas@gmail.com">skirmuntas@gmail.com</a></div>
     </div>
-    <p class="note">Čia galėtų būti tikros komandos nuotraukos — jos padaro svetainę dar artimesnę.</p>
   </div>
 </section>
 
@@ -210,13 +214,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-bet
         <div><b>El. paštas:</b> <a href="mailto:gediminas@miskozeme.lt">gediminas@miskozeme.lt</a></div>
         <div><b>Informacinė sistema:</b> <a href="http://www.eforest.lt" target="_blank" rel="noopener">eforest.lt</a></div>
       </div>
+      <dl class="req">
+        <dt>Pavadinimas</dt><dd>Miško savininkų kooperatyvas „Miško žemė“</dd>
+        <dt>Įmonės kodas</dt><dd>154294930</dd>
+        <dt>PVM mokėtojo kodas</dt><dd>LT542949314</dd>
+        <dt>Įregistruota</dt><dd>1999 m. vasario 5 d.</dd>
+        <dt>Buveinė</dt><dd>J. Biliūno g. 22-3, Anykščiai</dd>
+      </dl>
       <p style="margin-top:26px"><a class="call" href="tel:+37038159393">Paskambinti</a></p>
     </div>
     <iframe loading="lazy" title="Miško žemė, Anykščiai" src="https://maps.google.com/maps?q=J.%20Bili%C5%ABno%20g.%2022,%20Anyk%C5%A1%C4%8Diai&z=15&output=embed"></iframe>
   </div>
 </section>
 </main>
-<div style="height:80px"></div>
+<footer>
+  <div class="wrap">
+    <div>© 1999–2026 Miško savininkų kooperatyvas „Miško žemė“ · Įm. k. 154294930 · PVM LT542949314</div>
+    <div>J. Biliūno g. 22-3, Anykščiai · <a href="mailto:gediminas@miskozeme.lt">gediminas@miskozeme.lt</a></div>
+  </div>
+</footer>
 
 <div class="mbar"><a class="call" href="tel:+37038159393">Skambinti +370 381 59393</a></div>
 </body>
